@@ -51,15 +51,40 @@ fun isCorrectAnswer(
     return result
 }
 
+fun showHelp(): Unit {
+    println("Choisis une réponse pour continuer.")
+}
+
+fun main(): Unit {
+    val questionText: String = "Quel outil garde l’historique du code ?"
+    val firstChoice: String = "Git"
+    val secondChoice: String = "Android"
+    val thirdChoice: String = "Compose"
+    val correctAnswer: String = "Git"
+
+    val isFirstChoiceCorrect: Boolean = isCorrectAnswer(firstChoice, correctAnswer)
+    val isSecondChoiceCorrect: Boolean = isCorrectAnswer(secondChoice, correctAnswer)
+    val isThirdChoiceCorrect: Boolean = isCorrectAnswer(thirdChoice, correctAnswer)
+
+    println(questionText)
+    showHelp()
+    println(isFirstChoiceCorrect)
+    println(isSecondChoiceCorrect)
+    println(isThirdChoiceCorrect)
+}
+
 @Composable
 fun WelcomeScreen(modifier: Modifier = Modifier) {
 
     // QUESTION 1
 
     val questionText: String = "Quel outil garde l’historique du code ?"
-    val firstChoice: String = "Git"
-    val secondChoice: String = "Android"
-    val thirdChoice: String = "Compose"
+    val firstQuestionChoices: List<String> = listOf(
+        "Logcat",
+        "Android",
+        "Compose",
+        "Git",
+    )
     val correctAnswer: String = "Git"
 
     var feedbackText: String by remember {
@@ -82,9 +107,11 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
     // QUESTION 2
 
     val secondQuestionText: String = "Quel composant Compose affiche du texte ?"
-    val secondQuestionFirstChoice: String = "Button"
-    val secondQuestionSecondChoice: String = "Text"
-    val secondQuestionThirdChoice: String = "Column"
+    val secondQuestionChoices: List<String> = listOf(
+        "Button",
+        "Text",
+        "Column",
+    )
     val secondQuestionCorrectAnswer: String = "Text"
 
     var secondFeedbackText: String by remember {
@@ -151,17 +178,12 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
 
         Text(text = questionText)
 
-        Button(onClick = { checkAnswer(firstChoice) }) {
-            Text(text = firstChoice)
+        for (choice: String in firstQuestionChoices) {
+            Button(onClick = { checkAnswer(choice) }) {
+                Text(text = choice)
+            }
         }
 
-        Button(onClick = { checkAnswer(secondChoice) }) {
-            Text(text = secondChoice)
-        }
-
-        Button(onClick = { checkAnswer(thirdChoice) }) {
-            Text(text = thirdChoice)
-        }
 
         Text(text = feedbackText)
 
@@ -169,16 +191,10 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
 
         Text(text = secondQuestionText)
 
-        Button(onClick = { checkSecondAnswer(secondQuestionFirstChoice) }) {
-            Text(text = secondQuestionFirstChoice)
-        }
-
-        Button(onClick = { checkSecondAnswer(secondQuestionSecondChoice) }) {
-            Text(text = secondQuestionSecondChoice)
-        }
-
-        Button(onClick = { checkSecondAnswer(secondQuestionThirdChoice) }) {
-            Text(text = secondQuestionThirdChoice)
+        for (choice: String in secondQuestionChoices) {
+            Button(onClick = { checkSecondAnswer(choice) }) {
+                Text(text = choice)
+            }
         }
 
         Text(text = secondFeedbackText)
